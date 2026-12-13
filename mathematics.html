@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082d5b">
+  <title>STAR LEARN | Grade 7 Mathematics</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172b4d;
+    }
+
+    header {
+      background: #082d5b;
+      color: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #082d5b, #1769aa);
+      color: white;
+      padding: 27px;
+      border-radius: 15px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 { margin: 0 0 10px; }
+    .hero p { color: #dbeafe; line-height: 1.6; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .topics, .lesson {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .topics h2, .lesson h2 { margin-top: 0; }
+
+    .topic-button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #dbe4ee;
+      background: #f8fafc;
+      color: #173b65;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .topic-button.active {
+      background: #e0efff;
+      border-color: #2596d2;
+      color: #082d5b;
+    }
+
+    .lesson h2 { color: #082d5b; }
+
+    .lesson h3 {
+      color: #1769aa;
+      margin-top: 25px;
+    }
+
+    .lesson p, .lesson li {
+      line-height: 1.8;
+    }
+
+    .example {
+      background: #eff6ff;
+      border-left: 4px solid #2596d2;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 7px;
+      line-height: 1.8;
+    }
+
+    .practice {
+      background: #fff7ed;
+      border-left: 4px solid #f59e0b;
+      padding: 16px;
+      border-radius: 7px;
+      margin-top: 20px;
+    }
+
+    .answer-button {
+      background: #082d5b;
+      color: white;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .answer {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 7px;
+    }
+
+    .locked {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 18px;
+      border-radius: 9px;
+    }
+
+    @media (max-width: 750px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <strong>STAR LEARN | MATHEMATICS</strong>
+  <a href="student-dashboard.html">← Student Dashboard</a>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Grade 7 Mathematics</h1>
+    <p>Understand the concepts. Follow the examples. Practise until you excel.</p>
+    <p id="studentWelcome">Checking your account...</p>
+  </section>
+
+  <div id="accessMessage">Checking your learning access...</div>
+
+  <div class="layout" id="learningArea" hidden>
+
+    <aside class="topics">
+      <h2>Lesson Topics</h2>
+
+      <button class="topic-button active" data-topic="whole">
+        1. Whole Numbers
+      </button>
+
+      <button class="topic-button" data-topic="factors">
+        2. Factors and Multiples
+      </button>
+
+      <button class="topic-button" data-topic="fractions">
+        3. Fractions
+      </button>
+
+      <button class="topic-button" data-topic="decimals">
+        4. Decimals
+      </button>
+
+      <button class="topic-button" data-topic="percentages">
+        5. Percentages
+      </button>
+      <button class="topic-button" data-topic="integers" type="button">
+       6. Integers
+     </button>
+     <button class="topic-button" data-topic="sets" type="button">
+       7. Sets
+     </button>
+    </aside>
+
+    <section class="lesson" id="lessonContent">
+      <h2>Whole Numbers</h2>
+
+      <h3>Introduction</h3>
+      <p>
+        Whole numbers are numbers that do not contain fractions
+        or decimal parts. They include zero and all positive
+        counting numbers.
+      </p>
+
+      <div class="example">
+        <strong>Examples of whole numbers:</strong><br>
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 250 and 1,000.
+      </div>
+
+      <h3>Place Value</h3>
+      <p>
+        Place value tells us the value of a digit according
+        to its position in a number.
+      </p>
+
+      <div class="example">
+        <strong>Example: 4,582</strong><br>
+        4 = 4 thousands = 4,000<br>
+        5 = 5 hundreds = 500<br>
+        8 = 8 tens = 80<br>
+        2 = 2 units = 2
+      </div>
+
+      <h3>Expanded Form</h3>
+      <p>
+        Expanded form means writing a number as the sum
+        of the value of each digit.
+      </p>
+
+      <div class="example">
+        4,582 = 4,000 + 500 + 80 + 2
+      </div>
+
+      <h3>Worked Example</h3>
+      <p>Write 7,346 in expanded form.</p>
+
+      <div class="example">
+        7 is in the thousands position = 7,000<br>
+        3 is in the hundreds position = 300<br>
+        4 is in the tens position = 40<br>
+        6 is in the units position = 6<br><br>
+        <strong>Answer: 7,000 + 300 + 40 + 6</strong>
+      </div>
+
+      <div class="practice">
+        <h3>Practice Questions</h3>
+
+        <p><strong>1.</strong> What is the place value of 6 in 3,642?</p>
+        <p><strong>2.</strong> Write 5,281 in expanded form.</p>
+        <p><strong>3.</strong> Which of these is a whole number: 2.5, 7, ¾ or 4.8?</p>
+        <p><strong>4.</strong> What is the value of 9 in 9,125?</p>
+        <p><strong>5.</strong> Write the number 6,000 + 400 + 20 + 3 in figures.</p>
+
+        <button class="answer-button" id="showAnswers">
+          Show Answers
+        </button>
+
+        <div class="answer" id="answers">
+          <strong>Answers:</strong><br>
+          1. 600<br>
+          2. 5,000 + 200 + 80 + 1<br>
+          3. 7<br>
+          4. 9,000<br>
+          5. 6,423
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<script type="module" src="mathematics.js"></script>
+
+</body>
+</html>

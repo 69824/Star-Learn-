@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082d5b">
+  <title>STAR LEARN | Student Dashboard</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172b4d;
+    }
+
+    header {
+      background: #082d5b;
+      color: white;
+      padding: 19px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand span { color: #60c5f1; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #logoutButton {
+      background: white;
+      color: #082d5b;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #082d5b, #145da0);
+      color: white;
+      padding: 30px;
+      border-radius: 17px;
+      margin-bottom: 22px;
+    }
+
+    .welcome h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .welcome p {
+      margin: 0;
+      color: #dbeafe;
+      line-height: 1.6;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .info-card, .subject-card, .notice {
+      background: white;
+      border-radius: 13px;
+      padding: 21px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .info-card p {
+      color: #64748b;
+      margin: 0 0 9px;
+      font-size: 14px;
+    }
+
+    .info-card h2 {
+      margin: 0;
+      color: #082d5b;
+      font-size: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .section-title {
+      margin: 30px 0 16px;
+      font-size: 22px;
+    }
+
+    /* STUDENT PROGRESS */
+    .progress-section {
+      background: white;
+      border-radius: 15px;
+      padding: 23px;
+      margin-bottom: 28px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .progress-section > p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .progress-card {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 11px;
+      border-left: 4px solid #2596d2;
+    }
+
+    .progress-card p {
+      margin: 0 0 9px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .progress-card h2 {
+      margin: 0;
+      color: #082d5b;
+      font-size: 25px;
+    }
+
+    .lesson-progress-list {
+      margin-top: 23px;
+    }
+
+    .lesson-progress-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 15px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .lesson-progress-item:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-progress-item strong {
+      color: #082d5b;
+    }
+
+    .progress-score {
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .progress-empty {
+      background: #f1f5f9;
+      padding: 18px;
+      border-radius: 10px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .subject-card {
+      border-top: 5px solid #2596d2;
+    }
+
+    .subject-card.science {
+      border-top-color: #f59e0b;
+    }
+
+    .subject-card h2 {
+      margin: 0 0 10px;
+      color: #082d5b;
+    }
+
+    .subject-card p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .subject-card ul {
+      padding-left: 20px;
+      line-height: 1.9;
+      color: #334155;
+    }
+
+    .subject-button {
+      width: 100%;
+      margin-top: 12px;
+      background: #082d5b;
+      color: white;
+    }
+
+    .science .subject-button {
+      background: #b45309;
+    }
+
+    .locked {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    .notice strong { color: #082d5b; }
+
+    .status-active { color: #15803d !important; }
+    .status-expired { color: #b91c1c !important; }
+
+    #pageMessage {
+      padding: 13px;
+      border-radius: 8px;
+      background: #eaf4ff;
+      color: #12366b;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 17px; }
+      .welcome { padding: 23px; }
+      .welcome h1 { font-size: 23px; }
+      .progress-section { padding: 17px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">STAR <span>LEARN</span></div>
+  <button id="logoutButton">Logout</button>
+</header>
+
+<main>
+
+  <div id="pageMessage">Checking your student account...</div>
+
+  <section class="welcome">
+    <h1>Welcome, <span id="studentName">Student</span>!</h1>
+    <p>Learn Today. Excel Tomorrow.</p>
+    <p>Your learning journey starts here. Keep learning and keep improving.</p>
+  </section>
+
+  <section class="info-grid">
+
+    <div class="info-card">
+      <p>Student ID</p>
+      <h2 id="studentId">—</h2>
+    </div>
+
+    <div class="info-card">
+      <p>Your Grade</p>
+      <h2 id="studentGrade">—</h2>
+    </div>
+
+    <div class="info-card">
+      <p>Subscription Status</p>
+      <h2 id="subscriptionStatus">Checking...</h2>
+    </div>
+
+    <div class="info-card">
+      <p>Subscription Expiry</p>
+      <h2 id="expiryDate">—</h2>
+    </div>
+
+  </section>
+
+  <!-- MY LEARNING PROGRESS -->
+  <h2 class="section-title">📊 My Learning Progress</h2>
+
+  <section class="progress-section">
+
+    <p>
+      Follow your learning journey, monitor your test scores
+      and see how much you have improved.
+    </p>
+
+    <div class="progress-grid">
+
+      <div class="progress-card">
+        <p>Completed Lessons</p>
+        <h2 id="completedLessons">0</h2>
+      </div>
+
+      <div class="progress-card">
+        <p>Total Test Attempts</p>
+        <h2 id="totalAttempts">0</h2>
+      </div>
+
+      <div class="progress-card">
+        <p>Best Score</p>
+        <h2 id="bestScore">—</h2>
+      </div>
+
+      <div class="progress-card">
+        <p>Latest Test Score</p>
+        <h2 id="latestScore">—</h2>
+      </div>
+
+    </div>
+
+    <div class="lesson-progress-list">
+      <h3>Lesson Results</h3>
+      <div id="lessonProgressList">
+        <div class="progress-empty">
+          Your learning progress is being loaded...
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Your Learning Subjects</h2>
+
+  <section class="subjects">
+
+    <article class="subject-card">
+      <h2>📘 Mathematics</h2>
+
+      <p>
+        Build your mathematical skills through clear notes,
+        worked examples and practice.
+      </p>
+
+      <strong>Grade 7 Topics</strong>
+
+      <ul>
+        <li>Whole Numbers</li>
+        <li>Factors and Multiples</li>
+        <li>Fractions and Decimals</li>
+        <li>Percentages</li>
+        <li>Basic Geometry</li>
+      </ul>
+
+      <button class="subject-button subject-access"
+        data-subject="Mathematics"
+        data-link="mathematics.html">
+        Open Mathematics
+      </button>
+    </article>
+
+    <article class="subject-card science">
+      <h2>🔬 Science</h2>
+
+      <p>
+        Explore scientific ideas and understand the world around you.
+      </p>
+
+      <strong>Grade 7 Topics</strong>
+
+      <ul>
+        <li>Introduction to Science</li>
+        <li>Living and Non-living Things</li>
+        <li>Plants and Animals</li>
+        <li>Human Body</li>
+        <li>Environment</li>
+      </ul>
+
+      <button class="subject-button subject-access" data-subject="Science">
+        Open Science
+      </button>
+    </article>
+
+  </section>
+
+  <section class="notice">
+    <strong>Learning access:</strong>
+    <p id="accessMessage">
+      Your subscription is being checked.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  STAR LEARN © 2026 · Learn Today. Excel Tomorrow.
+</footer>
+
+<script type="module" src="student-dashboard.js"></script>
+
+</body>
+</html>

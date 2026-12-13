@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAR LEARN | Subscription Payment</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    body {
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 25px 15px;
+      color: #14213d;
+    }
+    .payment-container {
+      max-width: 520px;
+      margin: 35px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+    .brand { color: #12366b; font-size: 25px; font-weight: bold; }
+    .amount {
+      background: #eaf4ff;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 22px 0;
+    }
+    .amount strong { font-size: 38px; color: #12366b; }
+    .details {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      line-height: 1.9;
+    }
+    label { display: block; font-weight: bold; margin: 15px 0 7px; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #12366b;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .notice { color: #64748b; font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div class="payment-container">
+  <div class="brand">STAR LEARN</div>
+  <p>Learn Today. Excel Tomorrow.</p>
+
+  <div class="amount">
+    <p>MONTHLY SUBSCRIPTION</p>
+    <strong>D300</strong>
+    <p>One month of learning access</p>
+  </div>
+
+  <h3>Wave Mobile Money Payment</h3>
+
+  <div class="details">
+    <strong>Payment Number:</strong> 872733384<br>
+    <strong>Account Name:</strong> Abdulrahman<br>
+    <strong>Amount:</strong> D300
+  </div>
+
+  <p>
+    Pay D300 using Wave Mobile Money. After completing
+    your payment, enter the transaction reference below.
+  </p>
+
+  <form id="paymentForm">
+    <label for="studentId">Your Student ID</label>
+    <input id="studentId" required placeholder="Enter your Student ID">
+
+    <label for="transactionId">Wave Transaction Reference</label>
+    <input id="transactionId" required placeholder="Enter transaction reference">
+
+    <button type="submit" id="submitPayment">
+      Submit Payment for Verification
+    </button>
+  </form>
+
+  <p class="notice">
+    Your learning access will remain locked until your
+    payment has been verified by STAR LEARN administration.
+  </p>
+
+  <p id="paymentMessage" role="status"></p>
+  <p><a href="login.html">Return to Student Login</a></p>
+</div>
+
+<script type="module" src="payment.js"></script>
+</body>
+</html>

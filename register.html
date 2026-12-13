@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082d5b"><title>Student Registration | STAR LEARN</title><link rel="stylesheet" href="auth.css"></head>
+<body><header class="top"><a class="brand" href="index.html">STAR <span>LEARN</span></a><a href="login.html">Student Login →</a></header>
+<main class="wrap"><section class="intro"><div class="star">★</div><h1>Your learning journey starts here.</h1><p>Create your STAR LEARN student account to access Mathematics and Science learning resources.</p><p>After registration, your parent or guardian can complete the monthly subscription payment. Access is activated after the payment is verified.</p></section>
+<section class="form-side"><h2>Create Student Account</h2><p class="muted">Enter the student's details below.</p><div class="message" data-message hidden></div>
+<form id="registerForm">
+<div class="field"><label for="fullName">Student's full name</label><input id="fullName" autocomplete="name" required maxlength="80" placeholder="Enter full name"></div>
+<div class="grid"><div class="field"><label for="studentId">Student ID</label><input id="studentId" required minlength="4" maxlength="20" placeholder="e.g. SL10001" autocapitalize="characters"></div>
+<div class="field"><label for="grade">Class / Grade</label><select id="grade" required><option value="">Select grade</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select></div></div>
+<div class="field"><label for="parentPhone">Parent/guardian phone number</label><input id="parentPhone" type="tel" required maxlength="25" placeholder="Enter contact number"></div>
+<div class="field"><label for="password">Create password</label><input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+<div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter password again"></div>
+<button class="btn" type="submit">Create My Account</button><p class="fine">Keep the Student ID and password safe. STAR LEARN staff will never ask you to share your password.</p>
+</form><p class="switch">Already registered? <a href="login.html">Sign in here</a></p></section></main>
+<script type="module" src="auth.js"></script></body></html>

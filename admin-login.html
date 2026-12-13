@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082d5b">
+  <title>Administrator Login | STAR LEARN</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+      color: #14213d;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 35px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(8,45,91,.10);
+    }
+    .brand {
+      color: #082d5b;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .brand span { color: #2596d2; }
+    .label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 23px;
+      padding: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #082d5b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    #message {
+      margin-top: 17px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hidden { display: none; }
+    .back {
+      display: block;
+      margin-top: 22px;
+      text-align: center;
+      color: #2563a6;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .subtitle { color: #64748b; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <main class="login-card">
+    <div class="brand">STAR <span>LEARN</span></div>
+    <p class="subtitle">Private administration portal. Authorised access only.</p>
+
+    <h2>Administrator Login</h2>
+
+    <form id="adminLoginForm">
+      <label class="label" for="email">Administrator Email</label>
+      <input id="email" type="email" required
+             autocomplete="username" placeholder="Enter your email">
+
+      <label class="label" for="password">Password</label>
+      <input id="password" type="password" required
+             autocomplete="current-password" placeholder="Enter your password">
+
+      <button id="loginButton" type="submit">Sign In Securely</button>
+    </form>
+
+    <div id="message" class="hidden" role="status"></div>
+
+    <a class="back" href="index.html">← Back to STAR LEARN</a>
+  </main>
+
+  <script type="module" src="admin-login.js"></script>
+</body>
+</html>
