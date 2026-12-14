@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -606,11 +605,56 @@ const setsLesson = `
 <div id="testResult"></div>
 `;
 
+const romanNumeralsLesson = `
+<h2>ROMAN NUMERALS</h2>
+<pre style="white-space:pre-wrap;font-family:inherit;line-height:1.8;">
+1 - I          1000 - M
+2 - II         2000 - MM
+3 - III        3000 - MMM
+4 - IV         4000 - IV̄ (4 with bar on top)
+5 - V          5000 - V̄
+6 - VI         6000 - V̄I
+7 - VII        7000 - V̄II
+8 - VIII       8000 - V̄III
+9 - IX         9000 - ĪX̄
+10 - X         10000 - X̄
+11 - XI
+15 - XV
+16 - XVI
+17 - XVII
+18 - XVIII
+19 - XIX
+20 - XX
+30 - XXX
+40 - XL
+50 - L
+60 - LX
+70 - LXX
+80 - LXXX
+90 - XC
+100 - C
+200 - CC
+300 - CCC
+400 - CD
+500 - D
+600 - DC
+700 - DCC
+800 - DCCC
+900 - CM
+</pre>
+`;
+
 // =====================================
 // LESSON INFORMATION AND ANSWERS
 // =====================================
 
 const lessons = {
+  "roman-numerals": {
+    id: "roman-numerals",
+    title: "Roman Numerals",
+    html: romanNumeralsLesson
+  },
+
   whole: {
     id: "whole-numbers",
     title: "Whole Numbers",
@@ -815,6 +859,7 @@ function addTopicButton(topic, title) {
 }
 
 function addMissingTopicButtons() {
+  addTopicButton("roman-numerals", "Roman Numerals");
   addTopicButton("basic-operations", "Basic Operations");
   addTopicButton("integers", "Integers");
   addTopicButton("sets", "Sets");
@@ -928,32 +973,36 @@ function showLesson(topic) {
 
   const checkPracticeButton = document.querySelector("#checkPractice");
 
-  checkPracticeButton.addEventListener("click", () => {
-    let score = 0;
+  if (checkPracticeButton) {
+    checkPracticeButton.addEventListener("click", () => {
+      let score = 0;
 
-    lesson.practiceAnswers.forEach((correctAnswersList, index) => {
-      const input = document.querySelector("#q" + (index + 1));
-      const answer = normalise(input.value);
+      lesson.practiceAnswers.forEach((correctAnswersList, index) => {
+        const input = document.querySelector("#q" + (index + 1));
+        const answer = normalise(input.value);
 
-      const correct = correctAnswersList.includes(answer);
+        const correct = correctAnswersList.includes(answer);
 
-      input.style.border = correct
-        ? "2px solid green"
-        : "2px solid red";
+        input.style.border = correct
+          ? "2px solid green"
+          : "2px solid red";
 
-      if (correct) score++;
+        if (correct) score++;
+      });
+
+      document.querySelector("#practiceResult").innerHTML = `
+        <h3>Your Practice Score: ${score}/5</h3>
+        <p>${score === 5
+          ? "Excellent work! All your answers are correct."
+          : "Good effort! Review your answers and try again."}</p>
+      `;
     });
+  }
 
-    document.querySelector("#practiceResult").innerHTML = `
-      <h3>Your Practice Score: ${score}/5</h3>
-      <p>${score === 5
-        ? "Excellent work! All your answers are correct."
-        : "Good effort! Review your answers and try again."}</p>
-    `;
-  });
+  const miniTestForm = document.querySelector("#miniTest");
 
-  document.querySelector("#miniTest")
-    .addEventListener("submit", async event => {
+  if (miniTestForm) {
+    miniTestForm.addEventListener("submit", async event => {
 
       event.preventDefault();
 
@@ -1023,6 +1072,7 @@ function showLesson(topic) {
         submitButton.textContent = "Submit Mini Test";
       }
     });
+  }
 }
 
 // =====================================
